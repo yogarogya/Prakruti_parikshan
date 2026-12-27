@@ -1,0 +1,1415 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>प्रामाणिक प्रकृति परीक्षण (वात-पित्त-कफ कैलकुलेटर) — योग आरोग्य केन्द्र</title>
+    <!-- Google Fonts: Noto Sans Devanagari & Tiro Devanagari Hindi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'sans-serif'],
+                        serif: ['"Tiro Devanagari Hindi"', 'serif'],
+                    },
+                    colors: {
+                        ivory: '#FDFBF7',
+                        saffron: {
+                            50: '#FFFBEB',
+                            100: '#FEF3C7',
+                            200: '#FDE68A',
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                        },
+                        terracotta: {
+                            50: '#FEF2F2',
+                            100: '#FEE2E2',
+                            700: '#9A3412',
+                            800: '#7C2D12',
+                            900: '#5C1F0C',
+                        },
+                        ayur: {
+                            50: '#EFF7F3',
+                            100: '#D8EBE1',
+                            200: '#B2D7C4',
+                            600: '#2A6B56',
+                            700: '#1B4D3E',
+                            800: '#143B2F',
+                            900: '#0D2920',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Luxury Ayurvedic Parchment Background with Radial Glows & Subtle Mandala Watermark */
+        body {
+            background-color: #FDFBF7;
+            background-image:
+                radial-gradient(circle at 12% 8%, rgba(217, 119, 6, 0.08) 0%, transparent 42%),
+                radial-gradient(circle at 88% 14%, rgba(27, 77, 62, 0.07) 0%, transparent 40%),
+                radial-gradient(circle at 50% 92%, rgba(124, 45, 18, 0.05) 0%, transparent 45%),
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D97706' stroke-opacity='0.055' stroke-width='0.9'%3E%3Ccircle cx='60' cy='60' r='44'/%3E%3Ccircle cx='60' cy='60' r='28'/%3E%3Cpath d='M60 16 C70 34, 70 46, 60 60 C50 46, 50 34, 60 16 Z'/%3E%3Cpath d='M60 104 C70 86, 70 74, 60 60 C50 74, 50 86, 60 104 Z'/%3E%3Cpath d='M16 60 C34 50, 46 50, 60 60 C46 70, 34 70, 16 60 Z'/%3E%3Cpath d='M104 60 C86 50, 74 50, 60 60 C74 70, 86 70, 104 60 Z'/%3E%3C/g%3E%3C/svg%3E");
+            color: #1F2937;
+            font-family: 'Noto Sans Devanagari', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .heading-serif {
+            font-family: 'Tiro Devanagari Hindi', serif;
+        }
+
+        /* Seamless Circular Logo Crop (Removes Black Corners of 1000135254.png) */
+        .logo-ring {
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, #FDE68A 0%, #D97706 50%, #9A3412 100%);
+            box-shadow: 0 4px 14px rgba(124, 45, 18, 0.28);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-inner {
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: #FFFFFF;
+            border: 2px solid #FFFBEB;
+            width: 100%;
+            height: 100%;
+        }
+        .logo-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.12);
+            display: block;
+        }
+
+        /* Interactive Radio Cards */
+        .option-card {
+            transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .option-card:hover {
+            border-color: #1B4D3E;
+            background-color: #EFF7F3;
+            transform: translateY(-1px);
+        }
+        .option-input:checked + .option-card {
+            border-color: #1B4D3E;
+            background-color: #D8EBE1;
+            box-shadow: 0 4px 12px rgba(27, 77, 62, 0.14);
+        }
+        .option-input:checked + .option-card .radio-dot {
+            border-color: #1B4D3E;
+            background-color: #1B4D3E;
+            box-shadow: inset 0 0 0 3px #FFFFFF;
+        }
+
+        /* Unanswered Question Highlight */
+        .question-error {
+            border-color: #DC2626 !important;
+            background-color: #FEF2F2 !important;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14) !important;
+        }
+
+        /* Sticky Progress Bar */
+        .sticky-tracker {
+            position: sticky;
+            top: 0;
+            z-index: 30;
+            backdrop-filter: blur(10px);
+            background-color: rgba(253, 251, 247, 0.92);
+        }
+
+        /* Smooth Bar & Donut Transitions */
+        .bar-fill {
+            transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .donut-segment {
+            transition: stroke-dasharray 0.9s cubic-bezier(0.22, 1, 0.36, 1), stroke-dashoffset 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        /* Locked Blur Effect */
+        .locked-blur {
+            filter: blur(7px);
+            user-select: none;
+            pointer-events: none;
+            opacity: 0.52;
+            transition: all 0.55s ease;
+        }
+
+        @keyframes unlockReveal {
+            0% { opacity: 0.35; transform: scale(0.985); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+        .unlocked-animate {
+            animation: unlockReveal 0.45s ease-out forwards;
+        }
+
+        /* Print Styles for Crisp A4 Report */
+        @media print {
+            @page {
+                size: A4;
+                margin: 10mm;
+            }
+            body {
+                background: #FFFFFF !important;
+                color: #111827 !important;
+                font-size: 10.5pt;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .print-card {
+                box-shadow: none !important;
+                border: 1px solid #D1D5DB !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            .print-container {
+                max-width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            /* If still locked during print, hide blurred cards & interactive lock box, show clean printed contact notice */
+            .is-locked .locked-content-wrapper,
+            .is-locked .lock-overlay-interactive {
+                display: none !important;
+            }
+            .is-locked .print-locked-notice {
+                display: block !important;
+            }
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Toast Notification (No alert() used) -->
+    <div id="toast" class="no-print fixed top-4 right-4 z-50 hidden max-w-sm bg-gray-900 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm border border-white/10">
+        <span id="toast-icon" class="text-base">ℹ️</span>
+        <span id="toast-msg" class="leading-snug">संदेश</span>
+    </div>
+
+    <!-- ================= MAIN HEADER BANNER (SCREEN ONLY) ================= -->
+    <header class="no-print relative overflow-hidden bg-gradient-to-r from-ayur-900 via-ayur-700 to-terracotta-800 text-white shadow-lg border-b-4 border-saffron-600">
+        <!-- Subtle decorative glow -->
+        <div class="absolute inset-0 pointer-events-none opacity-15" style="background-image: radial-gradient(circle at 20% 50%, #FDE68A 0%, transparent 45%), radial-gradient(circle at 85% 30%, #F59E0B 0%, transparent 40%);"></div>
+
+        <div class="relative max-w-5xl mx-auto px-4 py-5 sm:py-6 flex flex-col sm:flex-row items-center gap-4 sm:gap-5 text-center sm:text-left">
+            <!-- Circular Cropped Logo -->
+            <div class="logo-ring w-20 h-20 sm:w-24 sm:h-24 shrink-0">
+                <div class="logo-inner">
+                    <img src="1000135254.png" alt="योग आरोग्य केन्द्र लोगो" class="logo-img" onerror="this.src='https://placehold.co/200x200/1B4D3E/FDE68A?text=YAK';">
+                </div>
+            </div>
+
+            <!-- Center Title, Motto & Address -->
+            <div class="flex-1">
+                <p id="hdr-motto" class="text-xs sm:text-sm font-semibold text-saffron-200 tracking-wide mb-0.5">॥ भवतापेन तप्तानां योगोहि परमौषधम् ॥</p>
+                <h1 id="hdr-name" class="heading-serif text-xl sm:text-3xl font-bold text-white leading-snug tracking-wide">
+                    योग आरोग्य केन्द्र (योग एवं नैचुरोपैथी सेन्टर)
+                </h1>
+                <p id="hdr-address" class="text-xs sm:text-sm text-ayur-100 mt-1 flex items-center justify-center sm:justify-start gap-1.5">
+                    <svg class="w-4 h-4 text-saffron-200 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                    <span>पांडेयपुर, वाराणसी (उत्तर प्रदेश)</span>
+                </p>
+                <div class="mt-2.5 inline-block px-3.5 py-1 rounded-full bg-white/10 border border-saffron-200/35 text-[11px] sm:text-xs font-medium text-saffron-50">
+                    चरक संहिता एवं आयुष (CCRAS) मानकों पर आधारित प्रामाणिक त्रिदोष प्रकृति मूल्यांकन
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTAINER ================= -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6 sm:py-8 print-container">
+
+        <!-- ================= ASSESSMENT VIEW (STEP 1 & STEP 2) ================= -->
+        <div id="assessment-view" class="no-print space-y-6">
+
+            <!-- Intro Title -->
+            <div class="text-center max-w-2xl mx-auto">
+                <h2 class="heading-serif text-2xl sm:text-3xl font-bold text-ayur-900">प्रामाणिक प्रकृति परीक्षण (वात-पित्त-कफ कैलकुलेटर)</h2>
+                <p class="text-xs sm:text-sm text-gray-600 mt-1.5 leading-relaxed">
+                    अपने जन्मजात व स्वाभाविक शारीरिक, पाचन और मानसिक गुणों के अनुसार नीचे दिए गए सभी 21 प्रश्नों के उत्तर दें।
+                </p>
+            </div>
+
+            <!-- STEP 1: Patient Details Card -->
+            <section class="bg-white/95 rounded-2xl shadow-md border border-saffron-200/80 p-5 sm:p-7">
+                <div class="flex items-center gap-3 pb-4 mb-5 border-b border-saffron-100">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-ayur-700 to-ayur-900 text-saffron-100 flex items-center justify-center shadow-sm shrink-0">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-saffron-700">चरण 1</span>
+                        <h3 class="text-lg font-bold text-ayur-900 leading-tight">रोगी का विवरण</h3>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div>
+                        <label for="p-name" class="block text-xs font-bold text-gray-700 mb-1.5">पूरा नाम <span class="text-red-600">*</span></label>
+                        <input type="text" id="p-name" placeholder="अपना पूरा नाम लिखें" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-ivory/60 text-sm focus:outline-none focus:border-ayur-700 focus:ring-2 focus:ring-ayur-100 transition">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label for="p-age" class="block text-xs font-bold text-gray-700 mb-1.5">आयु (वर्ष) <span class="text-red-600">*</span></label>
+                            <input type="number" id="p-age" min="1" max="120" placeholder="उदा. 32" class="w-full px-3.5 py-3 rounded-xl border border-gray-300 bg-ivory/60 text-sm focus:outline-none focus:border-ayur-700 focus:ring-2 focus:ring-ayur-100 transition">
+                        </div>
+                        <div>
+                            <label for="p-gender" class="block text-xs font-bold text-gray-700 mb-1.5">लिंग</label>
+                            <select id="p-gender" class="w-full px-3 py-3 rounded-xl border border-gray-300 bg-ivory/60 text-sm focus:outline-none focus:border-ayur-700 transition">
+                                <option value="पुरुष">पुरुष</option>
+                                <option value="महिला">महिला</option>
+                                <option value="अन्य">अन्य</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="p-phone" class="block text-xs font-bold text-gray-700 mb-1.5">मोबाइल नंबर (वैकल्पिक)</label>
+                        <input type="tel" id="p-phone" placeholder="10 अंकों का मोबाइल नंबर" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-ivory/60 text-sm focus:outline-none focus:border-ayur-700 focus:ring-2 focus:ring-ayur-100 transition">
+                    </div>
+
+                    <div class="sm:col-span-2 lg:col-span-3">
+                        <label for="p-complaint" class="block text-xs font-bold text-gray-700 mb-1.5">वर्तमान प्रमुख स्वास्थ्य समस्या (वैकल्पिक)</label>
+                        <input type="text" id="p-complaint" placeholder="उदा. जोड़ों का दर्द, गैस/कब्ज, एसिडिटी, अनिद्रा, मोटापा, थायरॉयड, माइग्रेन आदि" class="w-full px-4 py-3 rounded-xl border border-gray-300 bg-ivory/60 text-sm focus:outline-none focus:border-ayur-700 focus:ring-2 focus:ring-ayur-100 transition">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sticky Progress Tracker for Step 2 -->
+            <div class="sticky-tracker py-3 px-4 rounded-2xl border border-saffron-200/80 shadow-sm">
+                <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-ayur-900 mb-2">
+                    <span class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-saffron-600"></span>
+                        <span>चरण 2: 21 निष्पक्ष प्रश्नोत्तरी</span>
+                    </span>
+                    <span id="progress-text" class="px-3 py-0.5 rounded-full bg-ayur-100 text-ayur-900 text-xs font-bold">0 / 21 प्रश्न पूर्ण</span>
+                </div>
+                <div class="w-full h-2.5 bg-ayur-100 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="bar-fill h-full bg-gradient-to-r from-ayur-700 to-saffron-600 rounded-full" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- STEP 2: 21 Blinded Questions (3 Sections) -->
+            <div id="questionnaire-container" class="space-y-8">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Submit CTA -->
+            <div class="pt-2 pb-6 text-center">
+                <button onclick="analyzePrakriti()" class="w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-ayur-700 via-ayur-800 to-terracotta-800 hover:from-ayur-800 hover:to-terracotta-900 text-white font-bold text-base sm:text-lg shadow-xl hover:shadow-2xl transition transform hover:-translate-y-0.5 inline-flex items-center justify-center gap-3">
+                    <span>मेरी प्रकृति का विश्लेषण करें</span>
+                    <svg class="w-5 h-5 text-saffron-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= STEP 3: TWO-TIER CLINICAL REPORT CARD ================= -->
+        <div id="report-view" class="hidden space-y-5">
+
+            <!-- Top Action Bar (Screen Only) -->
+            <div class="no-print bg-white/95 rounded-2xl shadow-sm border border-saffron-200 p-4 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap gap-2.5 w-full sm:w-auto">
+                    <button onclick="window.print()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-ayur-700 hover:bg-ayur-800 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>रिपोर्ट प्रिंट / PDF सेव करें</span>
+                    </button>
+                    <button onclick="shareSummaryWhatsApp()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition shadow-sm">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                        <span>WhatsApp पर सारांश शेयर करें</span>
+                    </button>
+                </div>
+                <button onclick="resetAssessment()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-gray-300 bg-white text-gray-700 hover:bg-gray-50 text-sm font-semibold transition">
+                    ↺ नया परीक्षण करें
+                </button>
+            </div>
+
+            <!-- Printable Official A4 Report Card -->
+            <article id="report-card" class="is-locked bg-white rounded-3xl shadow-xl border border-saffron-200 overflow-hidden print-card">
+
+                <!-- Official Report Letterhead (Visible on Screen & Print) -->
+                <div class="bg-gradient-to-r from-ayur-900 via-ayur-700 to-terracotta-800 text-white px-6 py-5 border-b-4 border-saffron-600">
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+                        <div class="flex flex-col sm:flex-row items-center gap-4">
+                            <div class="logo-ring w-16 h-16 sm:w-20 sm:h-20 shrink-0">
+                                <div class="logo-inner">
+                                    <img src="1000135254.png" alt="योग आरोग्य केन्द्र लोगो" class="logo-img" onerror="this.src='https://placehold.co/200x200/1B4D3E/FDE68A?text=YAK';">
+                                </div>
+                            </div>
+                            <div>
+                                <p id="rep-clinic-motto" class="text-[11px] sm:text-xs font-semibold text-saffron-200">॥ भवतापेन तप्तानां योगोहि परमौषधम् ॥</p>
+                                <h2 id="rep-clinic-name" class="heading-serif text-lg sm:text-2xl font-bold text-white leading-tight">योग आरोग्य केन्द्र (योग एवं नैचुरोपैथी सेन्टर)</h2>
+                                <p id="rep-clinic-address" class="text-xs text-ayur-100 mt-0.5">पांडेयपुर, वाराणसी (उत्तर प्रदेश)</p>
+                            </div>
+                        </div>
+                        <div class="text-xs bg-white/10 border border-white/20 rounded-xl px-3.5 py-2 text-saffron-50 shrink-0">
+                            <div>रिपोर्ट आईडी: <strong id="rep-id">—</strong></div>
+                            <div>तिथि: <strong id="rep-date">—</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Sub-Title & Patient Details Strip -->
+                <div class="bg-ivory border-b border-saffron-100 px-6 py-4">
+                    <div class="text-center sm:text-left mb-3 pb-2 border-b border-saffron-100/80">
+                        <h3 class="heading-serif text-lg sm:text-xl font-bold text-ayur-900">प्रामाणिक त्रिदोष प्रकृति मूल्यांकन रिपोर्ट कार्ड</h3>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs sm:text-sm">
+                        <div>
+                            <span class="block text-[11px] text-gray-500">रोगी का नाम</span>
+                            <span id="rep-p-name" class="font-bold text-gray-900">—</span>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] text-gray-500">आयु / लिंग</span>
+                            <span id="rep-p-age-gender" class="font-bold text-gray-900">—</span>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] text-gray-500">मोबाइल नंबर</span>
+                            <span id="rep-p-phone" class="font-bold text-gray-900">—</span>
+                        </div>
+                        <div>
+                            <span class="block text-[11px] text-gray-500">प्रकृति वर्ग</span>
+                            <span id="rep-category" class="font-bold text-terracotta-800">—</span>
+                        </div>
+                        <div id="rep-complaint-wrap" class="col-span-2 sm:col-span-4 pt-2 border-t border-saffron-100 hidden">
+                            <span class="text-[11px] text-gray-500">वर्तमान प्रमुख स्वास्थ्य समस्या: </span>
+                            <span id="rep-p-complaint" class="font-semibold text-gray-800">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Report Body -->
+                <div class="p-6 space-y-6">
+
+                    <!-- ============ TIER 1: IMMEDIATELY UNLOCKED & VISIBLE ============ -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+                        <!-- Prakriti Verdict & Intro -->
+                        <div class="lg:col-span-5 rounded-2xl bg-gradient-to-br from-ayur-900 to-ayur-700 text-white p-5 flex flex-col justify-between shadow-md print-card">
+                            <div>
+                                <span class="inline-block px-3 py-1 rounded-full bg-saffron-600 text-white text-[11px] font-bold tracking-wide mb-2.5">प्रमुख प्रकृति परिणाम</span>
+                                <h3 id="rep-prakriti-title" class="heading-serif text-2xl sm:text-3xl font-bold text-white mb-2.5">—</h3>
+                                <p id="rep-prakriti-intro" class="text-xs sm:text-sm text-ayur-100 leading-relaxed"></p>
+                            </div>
+                            <div class="mt-4 pt-3 border-t border-white/15 flex items-center justify-between text-xs text-saffron-200 font-medium">
+                                <span>कुल लक्षण: 21</span>
+                                <span id="rep-counts-text">—</span>
+                            </div>
+                        </div>
+
+                        <!-- Dosha Percentages: SVG Donut Chart + Horizontal Bars -->
+                        <div class="lg:col-span-7 rounded-2xl border border-saffron-200/80 bg-ivory/50 p-5 print-card">
+                            <h4 class="font-bold text-ayur-900 text-sm sm:text-base mb-4">दोष प्रतिशत विश्लेषण (वात • पित्त • कफ)</h4>
+                            <div class="flex flex-col sm:flex-row items-center gap-6">
+                                <!-- Clean SVG Donut Chart -->
+                                <div class="relative w-36 h-36 shrink-0">
+                                    <svg viewBox="0 0 120 120" class="w-full h-full -rotate-90">
+                                        <circle cx="60" cy="60" r="46" fill="none" stroke="#E5E7EB" stroke-width="14"></circle>
+                                        <!-- Vata Segment -->
+                                        <circle id="donut-vata" class="donut-segment" cx="60" cy="60" r="46" fill="none" stroke="#4F46E5" stroke-width="14" stroke-dasharray="0 289.03" stroke-dashoffset="0"></circle>
+                                        <!-- Pitta Segment -->
+                                        <circle id="donut-pitta" class="donut-segment" cx="60" cy="60" r="46" fill="none" stroke="#D97706" stroke-width="14" stroke-dasharray="0 289.03" stroke-dashoffset="0"></circle>
+                                        <!-- Kapha Segment -->
+                                        <circle id="donut-kapha" class="donut-segment" cx="60" cy="60" r="46" fill="none" stroke="#1B4D3E" stroke-width="14" stroke-dasharray="0 289.03" stroke-dashoffset="0"></circle>
+                                    </svg>
+                                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                                        <span class="text-[10px] font-bold text-gray-500">त्रिदोष</span>
+                                        <span class="text-sm font-extrabold text-ayur-900">100%</span>
+                                    </div>
+                                </div>
+
+                                <!-- Horizontal Progress Bars -->
+                                <div class="flex-1 w-full space-y-3.5">
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                            <span class="text-indigo-900 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>वात (वायु + आकाश)</span>
+                                            <span id="vata-pct-label" class="text-indigo-900">0%</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-indigo-100 rounded-full overflow-hidden">
+                                            <div id="bar-vata" class="bar-fill h-full bg-indigo-600 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                            <span class="text-amber-900 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-saffron-600"></span>पित्त (अग्नि + जल)</span>
+                                            <span id="pitta-pct-label" class="text-amber-900">0%</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-amber-100 rounded-full overflow-hidden">
+                                            <div id="bar-pitta" class="bar-fill h-full bg-saffron-600 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <div class="flex justify-between text-xs font-bold mb-1">
+                                            <span class="text-ayur-900 flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-ayur-700"></span>कफ (पृथ्वी + जल)</span>
+                                            <span id="kapha-pct-label" class="text-ayur-900">0%</span>
+                                        </div>
+                                        <div class="w-full h-2.5 bg-ayur-100 rounded-full overflow-hidden">
+                                            <div id="bar-kapha" class="bar-fill h-full bg-ayur-700 rounded-full" style="width: 0%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Susceptible Health Conditions (Tier 1) -->
+                    <div class="rounded-2xl border border-terracotta-100 bg-terracotta-50/50 p-5 print-card">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-terracotta-800"></span>
+                            <h3 class="text-base font-extrabold text-terracotta-900">संभावित रोग विश्लेषण (दोष प्रकुपित होने पर)</h3>
+                        </div>
+                        <p class="text-xs text-gray-600 mb-3">
+                            प्रकृति के विपरीत आहार-विहार करने पर दोष असंतुलित होकर निम्नलिखित स्वास्थ्य समस्याओं का जोखिम बढ़ा सकते हैं:
+                        </p>
+                        <ul id="rep-diseases" class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-1.5 list-disc list-inside text-xs sm:text-sm text-gray-800 leading-relaxed"></ul>
+                    </div>
+
+                    <!-- Mandatory Highlighted Wellness Callout (Tier 1) -->
+                    <div class="rounded-2xl bg-gradient-to-r from-saffron-50 to-amber-50 border-2 border-saffron-600 p-5 shadow-sm print-card">
+                        <div class="flex items-start gap-3.5">
+                            <div class="w-10 h-10 rounded-full bg-saffron-600 text-white flex items-center justify-center shrink-0 text-lg font-bold shadow-sm mt-0.5">✦</div>
+                            <div>
+                                <h3 class="text-sm sm:text-base font-extrabold text-terracotta-800 mb-1">अनिवार्य योग, प्राकृतिक चिकित्सा एवं डिटॉक्स संदेश</h3>
+                                <p class="text-xs sm:text-sm font-semibold text-gray-900 leading-relaxed">
+                                    योग एवं प्राकृतिक चिकित्सा तथा पंचकर्म द्वारा अपनी प्रकृति को संतुलित किया जाता है। स्वस्थ, दीर्घायु और रोगमुक्त जीवन के लिए <strong>प्रतिदिन योग व प्राकृतिक चिकित्सा अवश्य लें तथा समय-समय पर अपने शरीर को डिटॉक्स (शोधन) अवश्य कराएं।</strong>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ============ TIER 2: ACCESS CODE LOCKED SECTION ============ -->
+                    <div class="relative pt-2">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b-2 border-ayur-100 pb-2.5 mb-5">
+                            <h3 class="heading-serif text-lg sm:text-xl font-bold text-ayur-900 flex items-center gap-2">
+                                <span id="lock-icon-heading">🔒</span>
+                                <span>विस्तृत चिकित्सा, आहार एवं योगासन मार्गदर्शन</span>
+                            </h3>
+                            <span id="unlocked-badge" class="hidden px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold">
+                                विस्तृत रिपोर्ट अनलॉक हो गई है ✓
+                            </span>
+                        </div>
+
+                        <!-- Print-Only Notice (Shown ONLY if printed while locked) -->
+                        <div class="print-locked-notice hidden rounded-2xl border-2 border-dashed border-ayur-700 bg-ayur-50 p-5 text-center">
+                            <p class="text-sm font-bold text-ayur-900 mb-1">विस्तृत चिकित्सा एवं आहार मार्गदर्शन (कोड द्वारा सुरक्षित)</p>
+                            <p class="text-xs text-gray-800 leading-relaxed">
+                                अपनी प्रकृति के अनुसार विस्तृत जानकारी — पथ्य-अपथ्य (क्या खाएं-पिएं), उपयुक्त योगासन, दैनिक सावधानियाँ तथा प्राकृतिक चिकित्सा व पंचकर्म उपचार जानने के लिए <strong>योग आरोग्य केन्द्र</strong> से संपर्क करके <strong>एक्सेस कोड</strong> प्राप्त करें।
+                            </p>
+                        </div>
+
+                        <!-- Interactive Glassmorphic Lock Card (Hidden once Unlocked) -->
+                        <div id="lock-overlay" class="lock-overlay-interactive relative z-20 mb-5">
+                            <div class="rounded-2xl bg-white/95 backdrop-blur-md border-2 border-ayur-700 shadow-xl p-5 sm:p-7 text-center max-w-2xl mx-auto">
+                                <div class="w-14 h-14 rounded-full bg-saffron-50 border-2 border-saffron-200 text-terracotta-800 flex items-center justify-center mx-auto mb-3 shadow-sm">
+                                    <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+                                </div>
+                                <h4 class="heading-serif text-lg sm:text-xl font-bold text-ayur-900 mb-2">विस्तृत चिकित्सा एवं आहार मार्गदर्शन (कोड द्वारा सुरक्षित)</h4>
+                                <p class="text-xs sm:text-sm text-gray-700 leading-relaxed mb-5">
+                                    अपनी प्रकृति के अनुसार विस्तृत जानकारी — पथ्य-अपथ्य (क्या खाएं-पिएं), उपयुक्त योगासन, दैनिक सावधानियाँ तथा प्राकृतिक चिकित्सा व पंचकर्म उपचार जानने के लिए <strong>योग आरोग्य केन्द्र</strong> से संपर्क करके <strong>एक्सेस कोड</strong> प्राप्त करें और नीचे दर्ज करें।
+                                </p>
+
+                                <!-- Access Code Input + Unlock Button -->
+                                <div class="flex flex-col sm:flex-row gap-2.5 max-w-md mx-auto mb-3">
+                                    <input type="text" id="access-code-input" placeholder="एक्सेस कोड दर्ज करें" class="flex-1 px-4 py-3 rounded-xl border-2 border-gray-300 text-center sm:text-left font-bold tracking-widest uppercase text-sm focus:outline-none focus:border-ayur-700 transition" onkeydown="if(event.key==='Enter') unlockReport()">
+                                    <button onclick="unlockReport()" class="px-5 py-3 rounded-xl bg-gradient-to-r from-ayur-700 to-ayur-900 hover:from-ayur-800 hover:to-ayur-900 text-white font-bold text-sm shadow-md transition shrink-0">
+                                        विस्तृत रिपोर्ट अनलॉक करें
+                                    </button>
+                                </div>
+                                <p id="code-error-msg" class="text-xs font-bold text-red-600 hidden mb-3">✕ अमान्य एक्सेस कोड! कृपया सही कोड दर्ज करें या योग आरोग्य केन्द्र से संपर्क करें।</p>
+
+                                <!-- WhatsApp Request Access Code Button -->
+                                <div class="pt-3.5 border-t border-gray-100 mt-4">
+                                    <button onclick="requestAccessCodeWhatsApp()" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition">
+                                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                                        <span>WhatsApp पर एक्सेस कोड प्राप्त करें</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 5 Detailed Guidance Cards (Blurred by Default) -->
+                        <div id="detailed-plan-content" class="locked-content-wrapper locked-blur space-y-4">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Card 1: Pathya -->
+                                <div class="rounded-2xl bg-emerald-50/70 border border-emerald-200 p-4 sm:p-5 print-card">
+                                    <h4 class="font-bold text-emerald-900 text-sm sm:text-base mb-2.5">🍽️ 1. क्या खाएं और क्या पिएं (पथ्य आहार एवं पेय)</h4>
+                                    <ul id="rep-eat-drink" class="list-disc list-inside text-xs sm:text-sm text-gray-800 space-y-1.5 leading-relaxed"></ul>
+                                </div>
+                                <!-- Card 2: Apathya -->
+                                <div class="rounded-2xl bg-rose-50/60 border border-rose-200 p-4 sm:p-5 print-card">
+                                    <h4 class="font-bold text-rose-900 text-sm sm:text-base mb-2.5">✕ 2. क्या परहेज करें (अपथ्य आहार-विहार)</h4>
+                                    <ul id="rep-avoid" class="list-disc list-inside text-xs sm:text-sm text-gray-800 space-y-1.5 leading-relaxed"></ul>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <!-- Card 3: Yoga & Pranayama -->
+                                <div class="rounded-2xl bg-ayur-50/80 border border-ayur-200 p-4 sm:p-5 print-card">
+                                    <h4 class="font-bold text-ayur-900 text-sm sm:text-base mb-2.5">🧘 3. उपयुक्त योगासन एवं प्राणायाम</h4>
+                                    <ul id="rep-yoga" class="list-disc list-inside text-xs sm:text-sm text-gray-800 space-y-1.5 leading-relaxed"></ul>
+                                </div>
+                                <!-- Card 4: Daily Routine & Precautions -->
+                                <div class="rounded-2xl bg-amber-50/70 border border-amber-200 p-4 sm:p-5 print-card">
+                                    <h4 class="font-bold text-amber-900 text-sm sm:text-base mb-2.5">🛡️ 4. दैनिक दिनचर्या एवं विशेष सावधानियाँ</h4>
+                                    <ul id="rep-precautions" class="list-disc list-inside text-xs sm:text-sm text-gray-800 space-y-1.5 leading-relaxed"></ul>
+                                </div>
+                            </div>
+
+                            <!-- Card 5: Naturopathy & Panchakarma -->
+                            <div class="rounded-2xl bg-saffron-50/80 border border-saffron-200 p-4 sm:p-5 print-card">
+                                <h4 class="font-bold text-terracotta-800 text-sm sm:text-base mb-2.5">🌿 5. उपयुक्त प्राकृतिक चिकित्सा एवं पंचकर्म उपचार</h4>
+                                <ul id="rep-therapies" class="list-disc list-inside text-xs sm:text-sm text-gray-800 space-y-1.5 leading-relaxed"></ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Medical Disclaimer -->
+                    <div class="pt-4 border-t border-gray-200 text-center">
+                        <p class="text-[11px] text-gray-500 leading-relaxed">
+                            <strong>चिकित्सीय अस्वीकरण (Disclaimer):</strong> यह एक शैक्षिक एवं प्राथमिक आयुर्वेदिक स्वास्थ्य मूल्यांकन है। किसी भी रोग के अंतिम निदान, औषधि अथवा प्राकृतिक चिकित्सा व पंचकर्म उपचार को प्रारंभ करने से पूर्व <strong>योग आरोग्य केन्द्र</strong> के विशेषज्ञों का प्रत्यक्ष परामर्श अवश्य लें।
+                        </p>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+    </main>
+
+    <!-- Footer (Screen Only) -->
+    <footer class="no-print text-center py-4 text-xs text-gray-500 border-t border-saffron-100 mt-auto bg-white/60">
+        © योग आरोग्य केन्द्र (योग एवं नैचुरोपैथी सेन्टर), पांडेयपुर, वाराणसी
+    </footer>
+
+    <!-- ================= APPLICATION SCRIPT ================= -->
+    <script>
+        // =========================================================================
+        // केंद्र स्वामी के लिए सुरक्षित कॉन्फ़िगरेशन (CENTER OWNER CONFIGURATION)
+        // यह विवरण व एक्सेस कोड केवल कोड के अंदर फिक्स हैं; रोगियों को UI में नहीं दिखते।
+        // आप आवश्यकतानुसार नीचे WhatsApp नंबर या एक्सेस कोड बदल सकते हैं।
+        // =========================================================================
+        const CENTER_CONFIG = {
+            name: 'योग आरोग्य केन्द्र (योग एवं नैचुरोपैथी सेन्टर)',
+            motto: 'भवतापेन तप्तानां योगोहि परमौषधम्',
+            address: 'पांडेयपुर, वाराणसी (उत्तर प्रदेश)',
+            // अपना 10 अंकों का WhatsApp नंबर '91' के साथ लिखें (उदा. '917753832359')
+            whatsappNumber: '919876543210',
+            // विस्तृत रिपोर्ट अनलॉक करने के वैध एक्सेस कोड (Case-insensitive)
+            validAccessCodes: ['YAK108', 'YOG2026', 'AROGYA108']
+        };
+
+        // ==========================================
+        // 1. 21 BLINDED QUESTIONS (3 SECTIONS)
+        // ==========================================
+        const sectionsData = [
+            {
+                badge: 'खंड 1 / 3',
+                title: 'शारीरिक संरचना एवं लक्षण (8 प्रश्न)',
+                subtitle: 'शरीर की जन्मजात बनावट और बाहरी गुणों के अनुसार चुनें',
+                questions: [
+                    {
+                        id: 'q1', title: 'शरीर की बनावट (Body Frame)',
+                        options: [
+                            { d: 'V', t: 'दुबला-पतला, लंबा या बहुत छोटा कद; हड्डियाँ व नसें स्पष्ट दिखाई देती हैं' },
+                            { d: 'P', t: 'मध्यम, सुडौल और संतुलित शरीर; मांसपेशियाँ स्पष्ट व मजबूत होती हैं' },
+                            { d: 'K', t: 'चौड़ा, भारी और सुदृढ़ शरीर; कंधे व छाती का घेराव अच्छा होता है' }
+                        ]
+                    },
+                    {
+                        id: 'q2', title: 'त्वचा का स्वभाव (Skin)',
+                        options: [
+                            { d: 'V', t: 'रूखी, पतली, ठंडी, खुरदरी और सर्दियों में जल्दी फटने वाली त्वचा' },
+                            { d: 'P', t: 'मुलायम, गर्म, हल्की तैलीय; धूप में जल्दी लाल होना, तिल या मुँहासे' },
+                            { d: 'K', t: 'चिकनी, मोटी, ठंडी, चमकदार और प्राकृतिक नमी से भरपूर त्वचा' }
+                        ]
+                    },
+                    {
+                        id: 'q3', title: 'केश / बालों की स्थिति (Hair)',
+                        options: [
+                            { d: 'V', t: 'रूखे, पतले, घुंघराले, बेजान या जल्दी दोमुंहे होने वाले बाल' },
+                            { d: 'P', t: 'मुलायम, सीधे; समय से पहले सफेद होना या झड़ने की प्रवृत्ति' },
+                            { d: 'K', t: 'घने, काले, मोटे, मजबूत, चमकदार और हल्के तैलीय बाल' }
+                        ]
+                    },
+                    {
+                        id: 'q4', title: 'आँखों की बनावट (Eyes)',
+                        options: [
+                            { d: 'V', t: 'छोटी, चंचल, सूखी व जल्दी झपकने वाली आँखें' },
+                            { d: 'P', t: 'मध्यम, तेजस्वी, पैनी दृष्टि व धूप/गर्मी में जल्दी लाल होने वाली आँखें' },
+                            { d: 'K', t: 'बड़ी, शांत, सफेद, आकर्षक व घनी पलकों वाली आँखें' }
+                        ]
+                    },
+                    {
+                        id: 'q5', title: 'नाखून एवं दाँत (Nails & Teeth)',
+                        options: [
+                            { d: 'V', t: 'असमान दाँत; नाखून रूखे, पतले व जल्दी टूटने वाले' },
+                            { d: 'P', t: 'मध्यम दाँत, हल्का पीलापन; नाखून मुलायम, चिकने व गुलाबी' },
+                            { d: 'K', t: 'बड़े, सफेद, मजबूत दाँत; नाखून मोटे, मजबूत व चमकदार' }
+                        ]
+                    },
+                    {
+                        id: 'q6', title: 'शारीरिक बल एवं सहनशक्ति (Strength)',
+                        options: [
+                            { d: 'V', t: 'ऊर्जा अचानक बढ़ती है लेकिन परिश्रम करने पर जल्दी थकान हो जाती है' },
+                            { d: 'P', t: 'मध्यम व केंद्रित शारीरिक बल; लक्ष्य के लिए लगातार काम कर सकते हैं' },
+                            { d: 'K', t: 'उत्तम शारीरिक बल और लंबे समय तक परिश्रम करने की अच्छी सहनशक्ति' }
+                        ]
+                    },
+                    {
+                        id: 'q7', title: 'चाल एवं शारीरिक गति (Walk & Movement)',
+                        options: [
+                            { d: 'V', t: 'तेज, चंचल और अस्थिर चाल; चलते समय जोड़ों से हल्की आवाज़' },
+                            { d: 'P', t: 'संतुलित, उद्देश्यपूर्ण, फुर्तीली और आत्मविश्वास भरी चाल' },
+                            { d: 'K', t: 'धीमी, स्थिर, शांत और लयबद्ध चाल' }
+                        ]
+                    },
+                    {
+                        id: 'q8', title: 'आवाज एवं वाणी (Voice & Speech)',
+                        options: [
+                            { d: 'V', t: 'जल्दी-जल्दी व अधिक बोलना; आवाज पतली, रूखी या टूटती हुई' },
+                            { d: 'P', t: 'स्पष्ट, तार्किक, प्रभावशाली और तीक्ष्ण आवाज; सटीक बात करना' },
+                            { d: 'K', t: 'धीमी, मधुर, गंभीर व शांत आवाज; सोच-समझकर और कम बोलना' }
+                        ]
+                    }
+                ]
+            },
+            {
+                badge: 'खंड 2 / 3',
+                title: 'क्रियात्मक, पाचन एवं निद्रा लक्षण (7 प्रश्न)',
+                subtitle: 'भूख, प्यास, पाचन, नींद और मौसम के अनुभव के अनुसार चुनें',
+                questions: [
+                    {
+                        id: 'q9', title: 'भूख / जठराग्नि (Appetite & Digestion)',
+                        options: [
+                            { d: 'V', t: 'अनिश्चित भूख (कभी बहुत ज्यादा, कभी कम); गैस व पेट फूलने की प्रवृत्ति' },
+                            { d: 'P', t: 'तीव्र व नियमित भूख; समय पर भोजन न मिलने पर जलन या चिड़चिड़ापन' },
+                            { d: 'K', t: 'धीमी लेकिन स्थिर भूख; एक समय भोजन न करें तो भी आसानी से रह सकते हैं' }
+                        ]
+                    },
+                    {
+                        id: 'q10', title: 'प्यास की प्रवृत्ति (Thirst)',
+                        options: [
+                            { d: 'V', t: 'प्यास कम या अनिश्चित लगती है' },
+                            { d: 'P', t: 'प्यास अधिक लगती है और ठंडा पानी पीना अधिक पसंद है' },
+                            { d: 'K', t: 'प्यास सामान्य से कम लगती है' }
+                        ]
+                    },
+                    {
+                        id: 'q11', title: 'मल त्याग (Bowel Habits)',
+                        options: [
+                            { d: 'V', t: 'कड़ा, सूखा, कम मात्रा में मल या अक्सर कब्ज रहने की प्रवृत्ति' },
+                            { d: 'P', t: 'दिन में 1–2 बार नियमित, मुलायम या कभी-कभी पतला मल' },
+                            { d: 'K', t: 'नियमित, भारी, चिकना और धीरे-धीरे साफ होने वाला मल' }
+                        ]
+                    },
+                    {
+                        id: 'q12', title: 'पसीना एवं शरीर की गंध (Sweating)',
+                        options: [
+                            { d: 'V', t: 'पसीना बहुत कम आता है और शरीर से लगभग कोई गंध नहीं आती' },
+                            { d: 'P', t: 'पसीना अधिक आता है और कभी-कभी तेज या खट्टी गंध महसूस होती है' },
+                            { d: 'K', t: 'मध्यम पसीना आता है (मुख्यतः परिश्रम पर), गंध हल्की होती है' }
+                        ]
+                    },
+                    {
+                        id: 'q13', title: 'मौसम की पसंद (Weather Preference)',
+                        options: [
+                            { d: 'V', t: 'ठंड और तेज हवा बिल्कुल पसंद नहीं; गर्म वातावरण आरामदायक लगता है' },
+                            { d: 'P', t: 'तेज गर्मी और धूप सहन नहीं होती; ठंडा वातावरण अधिक पसंद है' },
+                            { d: 'K', t: 'ठंडा और नम (बरसात/सर्द) मौसम असुविधाजनक; सूखी गर्मी पसंद है' }
+                        ]
+                    },
+                    {
+                        id: 'q14', title: 'नींद की गुणवत्ता (Sleep Quality)',
+                        options: [
+                            { d: 'V', t: 'हल्की व टूटने वाली नींद; छोटी आहट से आँख खुल जाती है' },
+                            { d: 'P', t: 'मध्यम व गहरी नींद (6–7 घंटे); आँख खुलने पर दोबारा सो जाना आसान' },
+                            { d: 'K', t: 'बहुत गहरी व लंबी नींद (8+ घंटे); सुबह उठने में आलस्य' }
+                        ]
+                    },
+                    {
+                        id: 'q15', title: 'वजन की प्रवृत्ति (Weight Tendency)',
+                        options: [
+                            { d: 'V', t: 'वजन कम रहता है और प्रयास करने पर भी आसानी से नहीं बढ़ता' },
+                            { d: 'P', t: 'वजन सामान्य और संतुलित रहता है; आवश्यकतानुसार घट-बढ़ सकता है' },
+                            { d: 'K', t: 'वजन आसानी से बढ़ जाता है और कम करने में अधिक मेहनत लगती है' }
+                        ]
+                    }
+                ]
+            },
+            {
+                badge: 'खंड 3 / 3',
+                title: 'मानसिक एवं व्यवहारिक स्वभाव (6 प्रश्न)',
+                subtitle: 'स्मरण शक्ति, कार्यशैली, तनाव प्रतिक्रिया और स्वभाव के अनुसार चुनें',
+                questions: [
+                    {
+                        id: 'q16', title: 'स्मरण शक्ति (Memory)',
+                        options: [
+                            { d: 'V', t: 'नई बातें बहुत जल्दी सीखते हैं, पर उतनी ही जल्दी भूल भी जाते हैं' },
+                            { d: 'P', t: 'तीक्ष्ण व स्पष्ट स्मरण शक्ति; तथ्यों और तारीखों को अच्छे से याद रखते हैं' },
+                            { d: 'K', t: 'सीखने में थोड़ा समय लगता है, पर एक बार याद होने पर वर्षों तक नहीं भूलते' }
+                        ]
+                    },
+                    {
+                        id: 'q17', title: 'कार्य शैली (Work Style)',
+                        options: [
+                            { d: 'V', t: 'एक साथ कई काम शुरू करना, अनियमित दिनचर्या और नयापन पसंद' },
+                            { d: 'P', t: 'समय के पाबंद, व्यवस्थित, प्रतिस्पर्धी और अनुशासित कार्यशैली' },
+                            { d: 'K', t: 'स्थिर, आरामदायक और एक जैसी नियमित दिनचर्या पसंद है' }
+                        ]
+                    },
+                    {
+                        id: 'q18', title: 'क्रोध एवं तनाव पर प्रतिक्रिया (Stress & Anger)',
+                        options: [
+                            { d: 'V', t: 'तनाव में जल्दी घबराहट, चिंता, भय या बेचैनी; गुस्सा जल्दी शांत हो जाता है' },
+                            { d: 'P', t: 'तनाव में तेज गुस्सा, चिड़चिड़ापन या स्थिति को नियंत्रित करने की प्रवृत्ति' },
+                            { d: 'K', t: 'तनाव में शांत या चुप हो जाना, टालमटोल करना; बहुत मुश्किल से गुस्सा आता है' }
+                        ]
+                    },
+                    {
+                        id: 'q19', title: 'निर्णय क्षमता (Decision Making)',
+                        options: [
+                            { d: 'V', t: 'निर्णय लेने में अक्सर दुविधा होती है और विचार जल्दी बदलते हैं' },
+                            { d: 'P', t: 'तुरंत, स्पष्ट और दृढ़ निर्णय लेते हैं; लक्ष्य के प्रति अडिग रहते हैं' },
+                            { d: 'K', t: 'काफी सोच-विचारकर धीरे निर्णय लेते हैं और फिर उस पर कायम रहते हैं' }
+                        ]
+                    },
+                    {
+                        id: 'q20', title: 'स्वभाव एवं भावनाएँ (Temperament)',
+                        options: [
+                            { d: 'V', t: 'उत्साही, कल्पनाशील और मिलनसार; भावनाएँ जल्दी बदलती हैं' },
+                            { d: 'P', t: 'साहसी, बुद्धिमान, नेतृत्व क्षमता वाले और तीव्र भावनाओं वाले' },
+                            { d: 'K', t: 'शांत, धैर्यवान, स्नेही, क्षमाशील और स्थिर भावनाओं वाले' }
+                        ]
+                    },
+                    {
+                        id: 'q21', title: 'स्वप्न / सपने (Dreams)',
+                        options: [
+                            { d: 'V', t: 'उड़ने, दौड़ने, ऊँचाई, हवा या चंचल और अनियमित सपने अधिक आते हैं' },
+                            { d: 'P', t: 'आग, सूर्य, युद्ध, विवाद, चमक या लक्ष्य से जुड़े स्पष्ट सपने आते हैं' },
+                            { d: 'K', t: 'पानी, नदी, झील, पहाड़ या शांत प्राकृतिक दृश्यों के सपने आते हैं' }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        const allQuestions = sectionsData.flatMap(s => s.questions);
+
+        // ==========================================
+        // 2. COMPLETE 7-PRAKRITI AYURVEDIC DATABASE
+        // ==========================================
+        const prakritiDB = {
+            V: {
+                title: 'वातज (वात प्रधान) प्रकृति',
+                category: 'एकदोषज प्रकृति',
+                intro: 'आपकी शारीरिक व मानसिक संरचना में वायु और आकाश तत्व की प्रधानता है। आप रचनात्मक, ऊर्जावान और शीघ्र सीखने वाले हैं, परंतु रूखापन व अस्थिरता से बचाव आवश्यक है।',
+                diseases: [
+                    'जोड़ों का दर्द (संधिवात / गठिया) एवं हड्डियों की कमजोरी',
+                    'कमर व गर्दन दर्द (साइटिका / सर्वाइकल स्पॉन्डिलाइटिस)',
+                    'गैस, कब्ज, पेट फूलना एवं अनियमित पाचन (IBS)',
+                    'अनिद्रा (Insomnia), तनाव, चिंता एवं मानसिक बेचैनी',
+                    'नसों की कमजोरी, झुनझुनी या मांसपेशियों में जकड़न',
+                    'त्वचा में अत्यधिक रूखापन एवं निम्न रक्तचाप (Low BP)'
+                ],
+                eatDrink: [
+                    'ताज़ा, गर्म, सुपाच्य व हल्का घी/तेल युक्त भोजन (मूंग खिचड़ी, दलिया, गेहूँ, पुराना चावल)',
+                    'मीठे व रसीले फल (पका केला, आम, चीकू, भीगे बादाम, अंजीर, खजूर)',
+                    'गुनगुना पानी, अदरक-तुलसी-दालचीनी की हर्बल चाय, हल्दी वाला गर्म दूध',
+                    'हल्के मसाले: जीरा, अजवाइन, हींग, सौंफ और सेंधा नमक का उपयोग करें'
+                ],
+                avoid: [
+                    'रूखा, ठंडा, बासी भोजन, अत्यधिक कच्चा सलाद, कोल्ड ड्रिंक्स व आइसक्रीम',
+                    'राजमा, छोले, मटर, गोभी व अत्यधिक तीखे-कड़वे खाद्य पदार्थों से बचें',
+                    'अत्यधिक चाय-कॉफी, देर रात तक जागना और अनियमित उपवास से परहेज करें'
+                ],
+                yoga: [
+                    'स्थिर व धीमे आसन: ताड़ासन, वज्रासन, पवनमुक्तासन, मकरासन, बालासन, शवासन',
+                    'प्राणायाम: अनुलोम-विलोम (नाड़ी शोधन) एवं भ्रामरी प्राणायाम (प्रतिदिन 15 मिनट)',
+                    'मानसिक स्थिरता व गहरी नींद के लिए नियमित योग निद्रा एवं 10 मिनट शांत ध्यान'
+                ],
+                precautions: [
+                    'भोजन और सोने का समय पूरी तरह नियमित रखें (रात 10 बजे तक सो जाएं)',
+                    'सप्ताह में कम से कम 2–3 बार गुनगुने तिल के तेल से मालिश (अभ्यंग) करें',
+                    'ठंडी हवा, एसी के सीधे संपर्क और अत्यधिक मानसिक तनाव से बचें'
+                ],
+                therapies: [
+                    'अभ्यंग (गर्म औषधीय तेल मालिश) एवं वाष्प स्वेदन (Steam Bath)',
+                    'बस्ती चिकित्सा (वात दोष को जड़ से शांत करने की सर्वोत्तम पंचकर्म विधि)',
+                    'शिरोधारा (अनिद्रा व तनाव के लिए) तथा कटि/जानु बस्ती (जोड़ों के दर्द हेतु)',
+                    'गुनगुने जल से एनीमा एवं गर्म पाद स्नान (Hot Foot Bath)'
+                ]
+            },
+            P: {
+                title: 'पित्तज (पित्त प्रधान) प्रकृति',
+                category: 'एकदोषज प्रकृति',
+                intro: 'आपकी प्रकृति में अग्नि और जल तत्व की प्रधानता है। आप तीक्ष्ण बुद्धि, साहसी और व्यवस्थित स्वभाव के हैं, परंतु शरीर की अतिरिक्त गर्मी व अम्लता को शांत रखना आवश्यक है।',
+                diseases: [
+                    'अम्लपित्त (Acidity / GERD), सीने में जलन एवं पेट में अल्सर',
+                    'माइग्रेन, आधासीसी एवं तेज सिरदर्द',
+                    'त्वचा रोग (मुँहासे, दाद, खुजली, रैशेज एवं एलर्जी)',
+                    'समय से पहले बालों का झड़ना एवं सफेद होना',
+                    'उच्च रक्तचाप (High BP) एवं लिवर में अतिरिक्त गर्मी',
+                    'अत्यधिक क्रोध, चिड़चिड़ापन एवं तनाव जनित विकार'
+                ],
+                eatDrink: [
+                    'शीतल, मधुर व ताज़ा भोजन (लौकी, तोरई, परवल, खीरा, कद्दू, जौ, गेहूँ, सादा चावल)',
+                    'मीठे फल (अनार, आंवला, सेब, नाशपाती, तरबूज, मीठे अंगूर) व देसी घी',
+                    'नारियल पानी, धनिया-सौंफ का शीतल जल, गुलकंद, आंवला रस व पुदीना शरबत',
+                    'सौंफ, इलायची, धनिया और हल्दी जैसे शीतल मसालों का प्रयोग करें'
+                ],
+                avoid: [
+                    'अत्यधिक तीखा, खट्टा, मसालेदार, तला-भुना भोजन, लाल मिर्च, अचार व सिरका',
+                    'खट्टे फल, टमाटर, दही (रात में), बैंगन, चाय-कॉफी व फास्ट फूड से बचें',
+                    'तेज धूप में अधिक समय बिताना, भूखे रहना और धूम्रपान/मद्यपान से पूर्ण परहेज करें'
+                ],
+                yoga: [
+                    'शीतलता देने वाले आसन: शशांकासन, भुजंगासन, अर्धमत्स्येन्द्रासन, मत्स्यासन, शवासन',
+                    'प्राणायाम: शीतली, शीतकारी एवं चंद्रभेदी प्राणायाम (प्रतिदिन 10–15 मिनट)',
+                    'क्रोध व तनाव नियंत्रण हेतु योग निद्रा एवं शांत ध्यान'
+                ],
+                precautions: [
+                    'भूख लगने पर समय पर भोजन करें, कभी भी लंबे समय तक भूखे न रहें',
+                    'तेज धूप और गर्म वातावरण से बचें; सिर पर नारियल या ब्राह्मी तेल लगाएं',
+                    'क्रोध व अनावश्यक प्रतिस्पर्धा से बचें; प्रातःकाल हरी घास पर नंगे पैर टहलें'
+                ],
+                therapies: [
+                    'विरेचन कर्म (अतिरिक्त पित्त व लिवर डिटॉक्स की सर्वोत्तम पंचकर्म विधि)',
+                    'मिट्टी पट्टी (पेट व माथे पर मड पैक) एवं शीतल कटि स्नान (Cold Hip Bath)',
+                    'तक्रधारा / शीतल शिरोधारा एवं नेत्र तर्पण',
+                    'प्राकृतिक रसाहार, एनीमा एवं शीतल जल चिकित्सा'
+                ]
+            },
+            K: {
+                title: 'कफज (कफ प्रधान) प्रकृति',
+                category: 'एकदोषज प्रकृति',
+                intro: 'आपकी प्रकृति में पृथ्वी और जल तत्व की प्रधानता है। आप शांत, धैर्यवान, मजबूत और विश्वसनीय हैं, परंतु आलस्य, भारीपन व अतिरिक्त वजन से बचना आवश्यक है।',
+                diseases: [
+                    'मोटापा (Obesity) एवं शरीर में अतिरिक्त चर्बी जमा होना',
+                    'मधुमेह (Diabetes / शुगर) एवं मेटाबॉलिक सिंड्रोम',
+                    'थायरॉइड (Hypothyroidism) एवं हार्मोनल असंतुलन',
+                    'साइनस, अस्थमा, बार-बार सर्दी-जुकाम एवं सीने में कफ जमना',
+                    'कोलेस्ट्रॉल बढ़ना एवं हृदय संबंधी जोखिम',
+                    'अत्यधिक आलस्य, सुस्ती, भारीपन एवं दिन में नींद आना'
+                ],
+                eatDrink: [
+                    'हल्का, गर्म, रूखा व कम तेल वाला भोजन (जौ, बाजरा, रागी, मूंग दाल, हरी पत्तेदार सब्जियाँ)',
+                    'करेला, मेथी, पालक, लौकी, पत्तागोभी, सेब, पपीता, अनार व अमरूद',
+                    'गुनगुना पानी, अदरक-काली मिर्च-तुलसी का काढ़ा, शहद (गुनगुने पानी में), ग्रीन टी',
+                    'सोंठ, काली मिर्च, हल्दी, दालचीनी, लौंग व अजवाइन का नियमित प्रयोग करें'
+                ],
+                avoid: [
+                    'अधिक मीठा, चीनी, मैदा, ठंडा पानी, आइसक्रीम, दही, पनीर, मक्खन व भारी तला भोजन',
+                    'केला, अधिक चावल, आलू और रात में भारी भोजन करने से बचें',
+                    'दिन में सोना, भोजन के तुरंत बाद लेटना और आलस्य भरी जीवनशैली से परहेज करें'
+                ],
+                yoga: [
+                    'ऊर्जावान आसन: सूर्य नमस्कार (6–12 चक्र), त्रिकोणासन, धनुरासन, नौकासन, उष्ट्रासन',
+                    'प्राणायाम: कपालभाति, भस्त्रिका एवं सूर्यभेदी प्राणायाम (प्रतिदिन 15–20 मिनट)',
+                    'प्रतिदिन 30–40 मिनट तेज़ पैदल चलना (Brisk Walking) या व्यायाम अनिवार्य है'
+                ],
+                precautions: [
+                    'सूर्योदय से पूर्व (सुबह 5:30–6:00 बजे) उठें और दिन में बिल्कुल न सोएं',
+                    'रात का भोजन सूर्यास्त के आस-पास (हल्का) कर लें',
+                    'ठंडे व नम मौसम में विशेष सावधानी रखें और शरीर को सक्रिय बनाए रखें'
+                ],
+                therapies: [
+                    'वमन कर्म (अतिरिक्त कफ व श्वसन मार्ग की शुद्धि हेतु सर्वोत्तम पंचकर्म)',
+                    'उद्वर्तन (औषधीय चूर्ण से सूखी मालिश — मोटापा व चर्बी घटाने में सहायक)',
+                    'वाष्प स्नान (Steam Bath), धूप स्नान (Sun Bath) एवं साप्ताहिक उपवास चिकित्सा',
+                    'जल नेति, सूत्र नेति एवं नस्य कर्म (साइनस व कफ शुद्धि हेतु)'
+                ]
+            },
+            VP: {
+                title: 'वात-पित्तज प्रकृति',
+                category: 'द्वंद्वज प्रकृति',
+                intro: 'आपकी प्रकृति में वात (गति/रचनात्मकता) और पित्त (ऊर्जा/बुद्धि) दोनों का संयुक्त प्रभाव है। आप अत्यंत सक्रिय व तीव्र बुद्धि वाले हैं, परंतु तनाव, गैस और एसिडिटी से बचाव ज़रूरी है।',
+                diseases: [
+                    'एसिडिटी के साथ गैस, पेट फूलना एवं कब्ज (अम्लपित्त + वात)',
+                    'माइग्रेन, तनाव जनित सिरदर्द एवं अनिद्रा',
+                    'जोड़ों में जलन व दर्द, मांसपेशियों में खिंचाव',
+                    'त्वचा में रूखापन के साथ खुजली या लालिमा',
+                    'जल्दी थकान, चिड़चिड़ापन, घबराहट एवं अस्थिर रक्तचाप'
+                ],
+                eatDrink: [
+                    'ताज़ा, हल्का गर्म, मधुर व सुपाच्य भोजन (खिचड़ी, दलिया, गेहूँ, लौकी, तोरई, देसी घी)',
+                    'मीठे फल (अनार, सेब, पका केला, आंवला, भीगे बादाम व मुनक्का)',
+                    'सामान्य या हल्का गुनगुना पानी, सौंफ-धनिया का पानी, नारियल पानी व गुलकंद'
+                ],
+                avoid: [
+                    'अत्यधिक तीखा, खट्टा, रूखा, बासी, तला-भुना व बहुत गर्म या बहुत ठंडा भोजन',
+                    'चाय-कॉफी, फास्ट फूड, अनियमित भोजन समय और देर रात तक जागने से बचें'
+                ],
+                yoga: [
+                    'शांत व संतुलित आसन: ताड़ासन, वज्रासन, शशांकासन, पवनमुक्तासन, शवासन',
+                    'प्राणायाम: अनुलोम-विलोम, भ्रामरी एवं शीतली प्राणायाम (15 मिनट प्रतिदिन)',
+                    'तनाव व नींद के लिए नियमित योग निद्रा व ध्यान'
+                ],
+                precautions: [
+                    'भोजन कभी न छोड़ें और रात 10 बजे तक सोने की नियमित आदत डालें',
+                    'तेज धूप और ठंडी हवा दोनों के अतिरेक से बचें; गुनगुने तेल से हल्की मालिश करें',
+                    'अत्यधिक कार्यभार और क्रोध/चिंता से स्वयं को दूर रखें'
+                ],
+                therapies: [
+                    'शिरोधारा (तक्रधारा या औषधीय तेल से — तनाव व माइग्रेन के लिए सर्वोत्तम)',
+                    'अभ्यंग (संतुलित तेल मालिश) एवं हल्का स्वेदन',
+                    'बस्ती एवं मृदु विरेचन (चिकित्सक के परामर्शानुसार)',
+                    'मिट्टी पट्टी (पेट व माथे पर) तथा कटि स्नान (Hip Bath)'
+                ]
+            },
+            PK: {
+                title: 'पित्त-कफज प्रकृति',
+                category: 'द्वंद्वज प्रकृति',
+                intro: 'आपकी प्रकृति में पित्त (तेज/पाचन) और कफ (स्थिरता/बल) का सुंदर संतुलन है। आपका शरीर मजबूत और सहनशक्ति अच्छी होती है, परंतु अतिरिक्त गर्मी व वजन बढ़ने से बचाव ज़रूरी है।',
+                diseases: [
+                    'अम्लपित्त (Acidity), भारीपन एवं फैटी लिवर की समस्या',
+                    'मोटापा, कोलेस्ट्रॉल बढ़ना एवं मधुमेह (शुगर) का जोखिम',
+                    'त्वचा पर मुँहासे, तैलीय त्वचा, फोड़े-फुंसी या एलर्जी',
+                    'उच्च रक्तचाप (High BP) एवं हृदय संबंधी समस्याएँ',
+                    'साइनस में सूजन व गर्मियों में अत्यधिक पसीना व थकान'
+                ],
+                eatDrink: [
+                    'हल्का, ताज़ा, कम तेल व कम मीठा भोजन (जौ, गेहूँ, मूंग दाल, लौकी, करेला, हरी सब्जियाँ)',
+                    'आंवला, अनार, सेब, पपीता, खीरा एवं अंकुरित अनाज',
+                    'ताज़ा जल, धनिया-जीरा-सौंफ का पानी, आंवला रस एवं बिना चीनी की हर्बल चाय'
+                ],
+                avoid: [
+                    'तला-भुना, अत्यधिक मसालेदार, खट्टा, मीठा, मैदा, दही, पनीर व भारी भोजन',
+                    'दिन में सोना, कोल्ड ड्रिंक्स, जंक फूड और धूम्रपान/मद्यपान से परहेज करें'
+                ],
+                yoga: [
+                    'मध्यम गति के आसन: सूर्य नमस्कार (4–6 चक्र), भुजंगासन, त्रिकोणासन, नौकासन, शशांकासन',
+                    'प्राणायाम: अनुलोम-विलोम, शीतली एवं मध्यम गति से कपालभाति (15 मिनट)',
+                    'प्रतिदिन 30 मिनट नियमित पैदल चलना'
+                ],
+                precautions: [
+                    'सूर्योदय से पहले उठें और दिन में बिल्कुल न सोएं',
+                    'रात का भोजन हल्का और सोने से 2–3 घंटे पहले कर लें',
+                    'गर्मियों में तेज धूप से बचें और नियमित शारीरिक श्रम बनाए रखें'
+                ],
+                therapies: [
+                    'विरेचन कर्म (लिवर, पित्त व मेटाबॉलिज़्म शुद्धि हेतु सर्वोत्तम)',
+                    'मिट्टी पट्टी, कटि स्नान एवं आवश्यकतानुसार वाष्प स्नान (Steam Bath)',
+                    'उद्वर्तन (वजन नियंत्रण हेतु) एवं साप्ताहिक रसाहार/उपवास चिकित्सा',
+                    'एनीमा एवं प्राकृतिक जल चिकित्सा'
+                ]
+            },
+            VK: {
+                title: 'वात-कफज प्रकृति',
+                category: 'द्वंद्वज प्रकृति',
+                intro: 'आपकी प्रकृति में वात (हल्कापन/शीत) और कफ (स्थिरता/शीत) का मेल है। दोनों दोष शीतल गुण वाले हैं, इसलिए पाचन अग्नि को प्रबल और शरीर को गर्म व सक्रिय रखना आवश्यक है।',
+                diseases: [
+                    'मंद पाचन अग्नि, गैस, कब्ज एवं भोजन पचने में भारीपन',
+                    'जोड़ों में जकड़न, सूजन एवं सर्दियों में बढ़ता गठिया दर्द',
+                    'साइनस, अस्थमा, सर्दी-जुकाम एवं श्वसन संबंधी एलर्जी',
+                    'थायरॉइड, थकान, सुस्ती एवं अनियमित वजन',
+                    'निम्न रक्तचाप व ठंड के मौसम में हाथ-पैर ठंडे रहना'
+                ],
+                eatDrink: [
+                    'गर्म, हल्का, सुपाच्य व हल्के मसालों से युक्त भोजन (मूंग दाल, खिचड़ी, दलिया, बाजरा, सूप)',
+                    'अदरक, लहसुन, हल्दी, काली मिर्च, अजवाइन, जीरा व हींग का नियमित प्रयोग',
+                    'दिनभर गुनगुना पानी, अदरक-तुलसी-दालचीनी की हर्बल चाय एवं हल्दी वाला हल्का दूध'
+                ],
+                avoid: [
+                    'ठंडा पानी, फ्रिज का भोजन, दही, आइसक्रीम, बासी व भारी तला-भुना भोजन',
+                    'अत्यधिक कच्चा सलाद, मीठा, दिन में सोना और अनियमित दिनचर्या से बचें'
+                ],
+                yoga: [
+                    'ऊष्मा व लचीलापन देने वाले आसन: सूर्य नमस्कार, पवनमुक्तासन, भुजंगासन, ताड़ासन, वज्रासन',
+                    'प्राणायाम: अनुलोम-विलोम, हल्का भस्त्रिका एवं कपालभाति (15 मिनट)',
+                    'नियमित हल्का व्यायाम एवं धूप में टहलना'
+                ],
+                precautions: [
+                    'ठंडी हवा, नमी व एसी से बचाव करें; हमेशा गुनगुना पानी ही पिएं',
+                    'सुबह समय पर उठें, दिन में न सोएं और भोजन का समय नियमित रखें',
+                    'सप्ताह में 2 बार गुनगुने तेल से मालिश कर गुनगुने पानी से स्नान करें'
+                ],
+                therapies: [
+                    'अभ्यंग (गर्म औषधीय तेल मालिश) एवं वाष्प स्नान (Steam Bath)',
+                    'बस्ती चिकित्सा एवं नस्य कर्म (जोड़ों व साइनस के लिए)',
+                    'गर्म पाद स्नान (Hot Foot Bath), धूप स्नान एवं एनीमा',
+                    'जल नेति एवं पाचन शुद्धि हेतु दीपन-पाचन डिटॉक्स'
+                ]
+            },
+            SAMA: {
+                title: 'सम-प्रकृति (त्रिदोषज संतुलित)',
+                category: 'समदोषज प्रकृति',
+                intro: 'आपके शरीर में वात, पित्त और कफ तीनों दोष अत्यंत संतुलित अवस्था में हैं। आयुर्वेद में इसे सर्वोत्तम व दीर्घायु प्रदान करने वाली प्रकृति माना गया है।',
+                diseases: [
+                    'आपकी प्राकृतिक रोग प्रतिरोधक क्षमता (Immunity) स्वाभाविक रूप से उत्तम है',
+                    'अनियमित जीवनशैली, तनाव या ऋतु परिवर्तन से किसी भी दोष का अस्थायी असंतुलन हो सकता है',
+                    'शरीर में विषाक्त तत्व (आम) जमा होने पर सामान्य थकान या पाचन मंदी हो सकती है'
+                ],
+                eatDrink: [
+                    'ताज़ा, मौसमी, सात्विक एवं संतुलित भारतीय आहार (अनाज, दालें, हरी सब्जियाँ, फल)',
+                    'ऋतु के अनुसार पर्याप्त स्वच्छ जल, नारियल पानी या गुनगुना पानी लें',
+                    'सीमित मात्रा में देसी घी, सूखे मेवे और प्राकृतिक मसालों का सेवन करें'
+                ],
+                avoid: [
+                    'अत्यधिक जंक फूड, पैकेटबंद भोजन, बासी खाना और कोल्ड ड्रिंक्स से बचें',
+                    'असमय भोजन, देर रात तक जागना और अनावश्यक मानसिक तनाव से परहेज करें'
+                ],
+                yoga: [
+                    'संतुलित सूर्य नमस्कार, ताड़ासन, भुजंगासन, वज्रासन एवं शवासन',
+                    'अनुलोम-विलोम, भ्रामरी प्राणायाम एवं प्रतिदिन 15 मिनट ध्यान'
+                ],
+                precautions: [
+                    'सूर्योदय के साथ उठने और समय पर सोने की स्वस्थ दिनचर्या बनाए रखें',
+                    'प्रत्येक ऋतु परिवर्तन (वसंत व शरद) के अनुसार आहार-विहार में हल्का बदलाव करें'
+                ],
+                therapies: [
+                    'वर्ष में 2 बार (ऋतु संधि पर) सामान्य बॉडी डिटॉक्स एवं शोधन',
+                    'साप्ताहिक अभ्यंग (तेल मालिश), मिट्टी पट्टी एवं कटि स्नान (स्वास्थ्य संरक्षण हेतु)'
+                ]
+            }
+        };
+
+        let currentReport = null;
+        let isUnlocked = false;
+
+        // ==========================================
+        // 3. INITIALIZE PAGE
+        // ==========================================
+        window.addEventListener('DOMContentLoaded', () => {
+            // Apply hardcoded center config to header & report letterhead
+            document.getElementById('hdr-name').textContent = CENTER_CONFIG.name;
+            document.getElementById('hdr-motto').textContent = `॥ ${CENTER_CONFIG.motto} ॥`;
+            document.getElementById('hdr-address').querySelector('span').textContent = CENTER_CONFIG.address;
+
+            document.getElementById('rep-clinic-name').textContent = CENTER_CONFIG.name;
+            document.getElementById('rep-clinic-motto').textContent = `॥ ${CENTER_CONFIG.motto} ॥`;
+            document.getElementById('rep-clinic-address').textContent = CENTER_CONFIG.address;
+
+            renderQuestionnaire();
+        });
+
+        // ==========================================
+        // 4. RENDER 21 BLINDED QUESTIONS
+        // ==========================================
+        function renderQuestionnaire() {
+            const container = document.getElementById('questionnaire-container');
+            let qNum = 0;
+
+            container.innerHTML = sectionsData.map(sec => `
+                <section class="space-y-4">
+                    <div class="bg-gradient-to-r from-ayur-800 to-ayur-700 text-white rounded-2xl px-5 py-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-l-4 border-saffron-500">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold">${sec.title}</h3>
+                            <p class="text-xs text-ayur-100">${sec.subtitle}</p>
+                        </div>
+                        <span class="self-start sm:self-center px-3 py-1 rounded-full bg-white/15 border border-white/20 text-xs font-bold text-saffron-100 shrink-0">${sec.badge}</span>
+                    </div>
+
+                    ${sec.questions.map(q => {
+                        qNum++;
+                        return `
+                            <div id="card-${q.id}" class="bg-white/95 rounded-2xl shadow-sm border border-saffron-200/70 p-5 transition">
+                                <div class="flex items-start gap-3 mb-3.5">
+                                    <span class="w-7 h-7 rounded-lg bg-ayur-50 text-ayur-900 border border-ayur-200 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${qNum}</span>
+                                    <h4 class="font-bold text-gray-900 text-sm sm:text-base leading-snug">${q.title}</h4>
+                                </div>
+                                <div class="grid grid-cols-1 gap-2.5">
+                                    ${q.options.map(opt => `
+                                        <label class="cursor-pointer block">
+                                            <input type="radio" name="${q.id}" value="${opt.d}" class="option-input sr-only" onchange="onAnswerChange('${q.id}')">
+                                            <div class="option-card flex items-start gap-3 p-3.5 rounded-xl border border-gray-200 bg-white">
+                                                <span class="radio-dot w-5 h-5 rounded-full border-2 border-gray-300 shrink-0 mt-0.5 transition"></span>
+                                                <span class="text-xs sm:text-sm text-gray-700 leading-relaxed">${opt.t}</span>
+                                            </div>
+                                        </label>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        `;
+                    }).join('')}
+                </section>
+            `).join('');
+        }
+
+        function onAnswerChange(qId) {
+            const card = document.getElementById(`card-${qId}`);
+            if (card) card.classList.remove('question-error');
+
+            const answered = allQuestions.filter(q => document.querySelector(`input[name="${q.id}"]:checked`)).length;
+            const pct = Math.round((answered / allQuestions.length) * 100);
+            document.getElementById('progress-text').textContent = `${answered} / ${allQuestions.length} प्रश्न पूर्ण`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        // ==========================================
+        // 5. VALIDATION, SCORING & REPORT GENERATION
+        // ==========================================
+        function analyzePrakriti() {
+            const nameEl = document.getElementById('p-name');
+            const ageEl = document.getElementById('p-age');
+
+            if (!nameEl.value.trim()) {
+                nameEl.focus();
+                nameEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast('कृपया अपना पूरा नाम दर्ज करें।', '⚠️');
+                return;
+            }
+            if (!ageEl.value.trim() || parseInt(ageEl.value, 10) <= 0) {
+                ageEl.focus();
+                ageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast('कृपया अपनी सही आयु दर्ज करें।', '⚠️');
+                return;
+            }
+
+            // Validate all 21 questions
+            let firstMissing = null;
+            allQuestions.forEach(q => {
+                const card = document.getElementById(`card-${q.id}`);
+                if (!document.querySelector(`input[name="${q.id}"]:checked`)) {
+                    card.classList.add('question-error');
+                    if (!firstMissing) firstMissing = card;
+                } else {
+                    card.classList.remove('question-error');
+                }
+            });
+
+            if (firstMissing) {
+                firstMissing.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                showToast('कृपया लाल रंग से चिह्नित सभी प्रश्नों के उत्तर दें।', '⚠️');
+                return;
+            }
+
+            // Calculate Vata, Pitta, Kapha counts & percentages
+            const counts = { V: 0, P: 0, K: 0 };
+            allQuestions.forEach(q => {
+                counts[document.querySelector(`input[name="${q.id}"]:checked`).value]++;
+            });
+
+            const total = allQuestions.length;
+            const vPct = Math.round((counts.V / total) * 100);
+            const pPct = Math.round((counts.P / total) * 100);
+            const kPct = 100 - vPct - pPct;
+
+            const sorted = [
+                { key: 'V', pct: vPct },
+                { key: 'P', pct: pPct },
+                { key: 'K', pct: kPct }
+            ].sort((a, b) => b.pct - a.pct);
+
+            // Determine Prakriti Type
+            let prakritiKey = 'SAMA';
+            if (sorted[0].pct - sorted[2].pct <= 10) {
+                prakritiKey = 'SAMA';
+            } else if (sorted[0].pct >= 50 && sorted[1].pct <= 30) {
+                prakritiKey = sorted[0].key;
+            } else {
+                const pair = [sorted[0].key, sorted[1].key];
+                if (pair.includes('V') && pair.includes('P')) prakritiKey = 'VP';
+                else if (pair.includes('P') && pair.includes('K')) prakritiKey = 'PK';
+                else prakritiKey = 'VK';
+            }
+
+            const profile = prakritiDB[prakritiKey];
+
+            // Format Patient Info & Metadata
+            const pName = nameEl.value.trim();
+            const pAge = ageEl.value.trim();
+            const pGender = document.getElementById('p-gender').value;
+            const pPhone = document.getElementById('p-phone').value.trim() || '—';
+            const pComplaint = document.getElementById('p-complaint').value.trim();
+
+            const now = new Date();
+            const formattedDate = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+            const reportId = 'YAK-' + Math.floor(100000 + Math.random() * 900000);
+
+            document.getElementById('rep-id').textContent = reportId;
+            document.getElementById('rep-date').textContent = formattedDate;
+            document.getElementById('rep-p-name').textContent = pName;
+            document.getElementById('rep-p-age-gender').textContent = `${pAge} वर्ष / ${pGender}`;
+            document.getElementById('rep-p-phone').textContent = pPhone;
+            document.getElementById('rep-category').textContent = profile.category;
+
+            const compWrap = document.getElementById('rep-complaint-wrap');
+            if (pComplaint) {
+                document.getElementById('rep-p-complaint').textContent = pComplaint;
+                compWrap.classList.remove('hidden');
+            } else {
+                compWrap.classList.add('hidden');
+            }
+
+            // Populate Tier 1
+            document.getElementById('rep-prakriti-title').textContent = profile.title;
+            document.getElementById('rep-prakriti-intro').textContent = profile.intro;
+            document.getElementById('rep-counts-text').textContent = `वात: ${counts.V} | पित्त: ${counts.P} | कफ: ${counts.K}`;
+
+            document.getElementById('vata-pct-label').textContent = `${vPct}%`;
+            document.getElementById('pitta-pct-label').textContent = `${pPct}%`;
+            document.getElementById('kapha-pct-label').textContent = `${kPct}%`;
+            document.getElementById('rep-diseases').innerHTML = profile.diseases.map(d => `<li>${d}</li>`).join('');
+
+            // Populate Tier 2 (Locked by default)
+            document.getElementById('rep-eat-drink').innerHTML = profile.eatDrink.map(i => `<li>${i}</li>`).join('');
+            document.getElementById('rep-avoid').innerHTML = profile.avoid.map(i => `<li>${i}</li>`).join('');
+            document.getElementById('rep-yoga').innerHTML = profile.yoga.map(i => `<li>${i}</li>`).join('');
+            document.getElementById('rep-precautions').innerHTML = profile.precautions.map(i => `<li>${i}</li>`).join('');
+            document.getElementById('rep-therapies').innerHTML = profile.therapies.map(i => `<li>${i}</li>`).join('');
+
+            // Ensure Tier 2 starts locked
+            setLockedState();
+
+            // Save report state
+            currentReport = {
+                pName, pAge, pGender, formattedDate, reportId,
+                prakritiTitle: profile.title,
+                vPct, pPct, kPct,
+                topDiseases: profile.diseases.slice(0, 3).join(', ')
+            };
+
+            // Switch Views
+            document.getElementById('assessment-view').classList.add('hidden');
+            document.getElementById('report-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Animate Bars & SVG Donut Chart
+            const circumference = 2 * Math.PI * 46; // ~289.03
+            const vLen = (vPct / 100) * circumference;
+            const pLen = (pPct / 100) * circumference;
+            const kLen = (kPct / 100) * circumference;
+
+            setTimeout(() => {
+                document.getElementById('bar-vata').style.width = `${vPct}%`;
+                document.getElementById('bar-pitta').style.width = `${pPct}%`;
+                document.getElementById('bar-kapha').style.width = `${kPct}%`;
+
+                const dV = document.getElementById('donut-vata');
+                const dP = document.getElementById('donut-pitta');
+                const dK = document.getElementById('donut-kapha');
+
+                dV.setAttribute('stroke-dasharray', `${vLen} ${circumference}`);
+                dV.setAttribute('stroke-dashoffset', '0');
+
+                dP.setAttribute('stroke-dasharray', `${pLen} ${circumference}`);
+                dP.setAttribute('stroke-dashoffset', `${-vLen}`);
+
+                dK.setAttribute('stroke-dasharray', `${kLen} ${circumference}`);
+                dK.setAttribute('stroke-dashoffset', `${-(vLen + pLen)}`);
+            }, 120);
+        }
+
+        // ==========================================
+        // 6. ACCESS CODE LOCK / UNLOCK LOGIC
+        // ==========================================
+        function setLockedState() {
+            isUnlocked = false;
+            document.getElementById('report-card').classList.add('is-locked');
+            document.getElementById('lock-overlay').classList.remove('hidden');
+            document.getElementById('detailed-plan-content').classList.add('locked-blur');
+            document.getElementById('detailed-plan-content').classList.remove('unlocked-animate');
+            document.getElementById('unlocked-badge').classList.add('hidden');
+            document.getElementById('lock-icon-heading').textContent = '🔒';
+            document.getElementById('access-code-input').value = '';
+            document.getElementById('code-error-msg').classList.add('hidden');
+        }
+
+        function unlockReport() {
+            const entered = document.getElementById('access-code-input').value.trim().toUpperCase();
+            const errEl = document.getElementById('code-error-msg');
+            const validList = CENTER_CONFIG.validAccessCodes.map(c => c.toUpperCase());
+
+            if (entered && validList.includes(entered)) {
+                isUnlocked = true;
+                errEl.classList.add('hidden');
+                document.getElementById('report-card').classList.remove('is-locked');
+                document.getElementById('lock-overlay').classList.add('hidden');
+                const planEl = document.getElementById('detailed-plan-content');
+                planEl.classList.remove('locked-blur');
+                planEl.classList.add('unlocked-animate');
+                document.getElementById('unlocked-badge').classList.remove('hidden');
+                document.getElementById('lock-icon-heading').textContent = '🔓';
+                showToast('विस्तृत रिपोर्ट अनलॉक हो गई है! अब आप इसे पढ़ व प्रिंट कर सकते हैं।', '🎉');
+            } else {
+                errEl.classList.remove('hidden');
+                document.getElementById('access-code-input').focus();
+                showToast('अमान्य एक्सेस कोड! कृपया सही कोड दर्ज करें।', '⚠️');
+            }
+        }
+
+        // ==========================================
+        // 7. WHATSAPP ACTIONS & RESET
+        // ==========================================
+        function requestAccessCodeWhatsApp() {
+            if (!currentReport) return;
+            const r = currentReport;
+            const msg = `नमस्ते ${CENTER_CONFIG.name},\n\nमैंने अभी प्रकृति परीक्षण पूरा किया है। कृपया मेरी विस्तृत आहार, योगासन, सावधानियाँ एवं चिकित्सा रिपोर्ट अनलॉक करने हेतु *एक्सेस कोड* प्रदान करें।\n\n👤 *नाम:* ${r.pName}\n🎂 *आयु:* ${r.pAge} वर्ष\n🌿 *मूल्यांकित प्रकृति:* ${r.prakritiTitle}\n🆔 *रिपोर्ट आईडी:* ${r.reportId}`;
+            window.open(`https://wa.me/${CENTER_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function shareSummaryWhatsApp() {
+            if (!currentReport) return;
+            const r = currentReport;
+            const msg = `*${CENTER_CONFIG.name}*\n_${CENTER_CONFIG.address}_\n\n` +
+                `📋 *प्रामाणिक प्रकृति परीक्षण सारांश*\n` +
+                `👤 *नाम:* ${r.pName} (${r.pAge} वर्ष, ${r.pGender})\n` +
+                `📅 *तिथि:* ${r.formattedDate} | आईडी: ${r.reportId}\n\n` +
+                `🌿 *प्रमुख प्रकृति:* *${r.prakritiTitle}*\n` +
+                `• वात: ${r.vPct}% | पित्त: ${r.pPct}% | कफ: ${r.kPct}%\n\n` +
+                `⚠️ *संभावित रोग जोखिम (असंतुलन पर):*\n${r.topDiseases}\n\n` +
+                `✨ *स्वास्थ्य संदेश:*\nयोग एवं प्राकृतिक चिकित्सा तथा पंचकर्म द्वारा अपनी प्रकृति को संतुलित किया जाता है। प्रतिदिन योग व प्राकृतिक चिकित्सा अवश्य लें तथा समय-समय पर शरीर को डिटॉक्स अवश्य कराएं।`;
+            window.open(`https://wa.me/?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function resetAssessment() {
+            document.getElementById('p-name').value = '';
+            document.getElementById('p-age').value = '';
+            document.getElementById('p-phone').value = '';
+            document.getElementById('p-complaint').value = '';
+
+            document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+            document.querySelectorAll('.question-error').forEach(el => el.classList.remove('question-error'));
+
+            document.getElementById('progress-text').textContent = `0 / ${allQuestions.length} प्रश्न पूर्ण`;
+            document.getElementById('progress-bar').style.width = '0%';
+
+            ['bar-vata', 'bar-pitta', 'bar-kapha'].forEach(id => {
+                document.getElementById(id).style.width = '0%';
+            });
+            ['donut-vata', 'donut-pitta', 'donut-kapha'].forEach(id => {
+                document.getElementById(id).setAttribute('stroke-dasharray', '0 289.03');
+            });
+
+            currentReport = null;
+            setLockedState();
+            document.getElementById('report-view').classList.add('hidden');
+            document.getElementById('assessment-view').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast('नया परीक्षण शुरू करने के लिए फॉर्म रीसेट कर दिया गया है।', '✨');
+        }
+
+        // ==========================================
+        // 8. TOAST HELPER
+        // ==========================================
+        let toastTimer;
+        function showToast(message, icon = 'ℹ️') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = message;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add('hidden'), 3600);
+        }
+    </script>
+</body>
+</html>
+```
